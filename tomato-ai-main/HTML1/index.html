@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato Disease Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <span>🍅</span>
+            TomatoAI
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#detect">Detection</a>
+            <a href="#diseases">Diseases</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#detect" class="nav-button">Start Detection</a>
+    </header>
+
+
+    <!-- Tomato Disease Detection -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>
+                Tomato Leaf
+                <span>Disease Detection</span>
+            </h1>
+
+            <p>Upload a leaf image to identify tomato diseases.</p>
+        </div>
+
+        <div class="detection-container" id="detect">
+
+            <!-- Upload Box -->
+            <div class="upload-card">
+
+                <div id="uploadArea" class="upload-area" tabindex="0">
+
+                    <div class="upload-icon">
+                        📷
+                    </div>
+
+                    <h3>Upload Tomato Leaf</h3>
+
+                    <p>
+                        Drag & drop your image here
+                        or click to browse
+                    </p>
+
+                    <span>
+                        JPG, JPEG or PNG
+                    </span>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="upload-button"
+                        onclick="document.getElementById('imageInput').click()"
+                    >
+                        Choose Image
+                    </button>
+
+                    <div
+                        id="pasteTarget"
+                        class="paste-target"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-label="Paste tomato leaf image here"
+                        spellcheck="false"
+                    >
+                        <span>📋</span>
+                        <strong>Paste image here</strong>
+                        <em>Paste the image here</em>
+                    </div>
+
+                </div>
+
+
+                <!-- Image Preview -->
+                <div id="previewContainer" class="preview-container">
+
+                    <img id="previewImage" src="" alt="Tomato Leaf Preview">
+
+                    <button
+                        type="button"
+                        class="remove-button"
+                        onclick="removeImage()"
+                    >
+                        Remove Image
+                    </button>
+
+                    <div
+                        id="pasteTargetAfterPreview"
+                        class="paste-target"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-label="Paste another tomato leaf image here"
+                        spellcheck="false"
+                    >
+                        <span>📋</span>
+                        <strong>Paste another image</strong>
+                        <em>Paste the image here</em>
+                    </div>
+
+                </div>
+
+                <p id="pasteStatus" class="paste-status" aria-live="polite"></p>
+
+
+                <button
+                    type="button"
+                    id="detectButton"
+                    class="detect-button"
+                    onclick="detectDisease(event)"
+                    disabled
+                >
+                    🔬 Detect Disease
+                </button>
+
+            </div>
+
+
+            <!-- Result -->
+            <div class="result-card">
+
+                <div class="result-header">
+                    <h3>Detection Result</h3>
+                    <span id="statusBadge">Waiting</span>
+                </div>
+
+
+                <div id="resultContent" class="result-content">
+
+                    <div class="result-placeholder">
+                        <div>🌱</div>
+
+                        <h3>No Detection Yet</h3>
+
+                        <p>
+                            Upload a tomato leaf image and
+                            click "Detect Disease".
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- How It Works -->
+    <section class="how-section">
+
+        <div class="section-heading">
+
+            <div class="badge">
+                ⚡ Simple Process
+            </div>
+
+            <h2>How It Works</h2>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <div class="step-icon">📷</div>
+
+                <h3>Upload Image</h3>
+
+                <p>
+                    Upload a clear photo of the tomato leaf.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <div class="step-icon">🤖</div>
+
+                <h3>AI Analysis</h3>
+
+                <p>
+                    The machine learning model analyzes
+                    the leaf image.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <div class="step-icon">📊</div>
+
+                <h3>Get Result</h3>
+
+                <p>
+                    View the predicted disease and
+                    confidence score.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Diseases -->
+    <section class="diseases-section" id="diseases">
+
+        <div class="section-heading">
+
+            <div class="badge">
+                🌿 Plant Diseases
+            </div>
+
+            <h2>Diseases We Can Detect</h2>
+
+            <p>
+                Common tomato plant diseases that can be
+                classified by the system.
+            </p>
+
+        </div>
+
+
+        <div class="disease-grid">
+
+            <div class="disease-card">
+                <div>🍃</div>
+                <h3>Early Blight</h3>
+                <p>
+                    Dark spots and yellowing on older leaves.
+                </p>
+            </div>
+
+
+            <div class="disease-card">
+                <div>🌿</div>
+                <h3>Late Blight</h3>
+                <p>
+                    Dark lesions that can spread rapidly.
+                </p>
+            </div>
+
+
+            <div class="disease-card">
+                <div>🍂</div>
+                <h3>Leaf Mold</h3>
+                <p>
+                    Yellow spots with mold growth underneath.
+                </p>
+            </div>
+
+
+            <div class="disease-card">
+                <div>🌱</div>
+                <h3>Bacterial Spot</h3>
+                <p>
+                    Small dark spots appearing on leaves.
+                </p>
+            </div>
+
+
+            <div class="disease-card">
+                <div>🦠</div>
+                <h3>Mosaic Virus</h3>
+                <p>
+                    Mottled patterns and abnormal leaf growth.
+                </p>
+            </div>
+
+
+            <div class="disease-card">
+                <div>🍀</div>
+                <h3>Healthy</h3>
+                <p>
+                    Leaf appears healthy without visible disease.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <div class="about-text">
+
+                <div class="badge">
+                    🤖 About TomatoAI
+                </div>
+
+                <h2>
+                    AI for Better
+                    <span>Plant Health</span>
+                </h2>
+
+                <p>
+                    TomatoAI is a plant disease detection
+                    application designed to help identify
+                    diseases from tomato leaf images.
+                </p>
+
+                <p>
+                    The frontend provides an easy-to-use
+                    interface for uploading images and
+                    displaying predictions from a machine
+                    learning model.
+                </p>
+
+            </div>
+
+
+            <div class="technology-card">
+
+                <h3>Technology Stack</h3>
+
+                <div class="tech-list">
+
+                    <div>
+                        <span>HTML</span>
+                        <b>Frontend</b>
+                    </div>
+
+                    <div>
+                        <span>CSS</span>
+                        <b>UI Design</b>
+                    </div>
+
+                    <div>
+                        <span>JavaScript</span>
+                        <b>Interaction</b>
+                    </div>
+
+                    <div>
+                        <span>Python</span>
+                        <b>ML Backend</b>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-logo">
+            🍅 TomatoAI
+        </div>
+
+        <p>
+            AI-powered tomato disease detection system.
+        </p>
+
+        <p class="copyright">
+            © 2026 TomatoAI. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
